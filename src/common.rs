@@ -992,7 +992,7 @@ pub fn get_api_server(api: String, custom: String) -> String {
     res
 }
 
-fn get_api_server_(api: String, custom: String) -> String {
+fn get_api_server_(api: String, _custom: String) -> String {
     if !api.is_empty() {
         return api.to_owned();
     }
