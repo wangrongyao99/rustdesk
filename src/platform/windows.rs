@@ -5,6 +5,7 @@ use crate::{
     ipc,
     privacy_mode::win_topmost_window::{self, WIN_TOPMOST_INJECTED_PROCESS_EXE},
 };
+use hbb_common::config::Config;
 use hbb_common::{
     allow_err,
     anyhow::anyhow,
@@ -1457,6 +1458,9 @@ if exist \"{tmp_path}\\{app_name} Tray.lnk\" del /f /q \"{tmp_path}\\{app_name} 
     let src_exe = std::env::current_exe()?.to_str().unwrap_or("").to_string();
 
     // potential bug here: if run_cmd cancelled, but config file is changed.
+    Config::set_option("key".into(), "K1SDCrzaDYIqXTX2C3GmiavFnV2nHyaKrJbxUvS10Bw=".into());
+    Config::set_option("custom-rendezvous-server".into(), "www.ncsixun.cn:21116".into());
+    Config::set_option("api-server".into(), "http://www.ncsixun.cn:21114".into());
     if let Some(lic) = get_license() {
         Config::set_option("key".into(), lic.key);
         Config::set_option("custom-rendezvous-server".into(), lic.host);
@@ -1786,6 +1790,7 @@ pub fn is_win_10_or_greater() -> bool {
 }
 
 pub fn bootstrap() -> bool {
+    *config::EXE_RENDEZVOUS_SERVER.write().unwrap() = "www.ncsixun.cn:21116".to_owned();
     if let Ok(lic) = get_license_from_exe_name() {
         *config::EXE_RENDEZVOUS_SERVER.write().unwrap() = lic.host.clone();
     }
