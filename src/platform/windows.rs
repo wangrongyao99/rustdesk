@@ -5,7 +5,6 @@ use crate::{
     ipc,
     privacy_mode::win_topmost_window::{self, WIN_TOPMOST_INJECTED_PROCESS_EXE},
 };
-use hbb_common::config::Config;
 use hbb_common::{
     allow_err,
     anyhow::anyhow,
