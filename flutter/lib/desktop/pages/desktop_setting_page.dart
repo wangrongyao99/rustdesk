@@ -427,7 +427,7 @@ class _GeneralState extends State<_General> {
 
   Widget theme() {
     final current = MyTheme.getThemeModePreference().toShortString();
-    onChanged(String? value) async {
+    onChanged(dynamic value) async {
       if (value == null) return;
       await MyTheme.changeDarkMode(MyTheme.themeModeFromString(value));
       setState(() {});
@@ -1657,7 +1657,7 @@ class _DisplayState extends State<_Display> {
 
   Widget viewStyle(BuildContext context) {
     final isOptFixed = isOptionFixed(kOptionViewStyle);
-    onChanged(String? value) async {
+    onChanged(dynamic value) async {
       if (value == null) return;
       await bind.mainSetUserDefaultOption(key: kOptionViewStyle, value: value);
       setState(() {});
@@ -1680,7 +1680,7 @@ class _DisplayState extends State<_Display> {
 
   Widget scrollStyle(BuildContext context) {
     final isOptFixed = isOptionFixed(kOptionScrollStyle);
-    onChanged(String? value) async {
+    onChanged(dynamic value) async {
       if (value == null) return;
       await bind.mainSetUserDefaultOption(
           key: kOptionScrollStyle, value: value);
@@ -1703,7 +1703,7 @@ class _DisplayState extends State<_Display> {
   }
 
   Widget imageQuality(BuildContext context) {
-    onChanged(String? value) async {
+    onChanged(dynamic value) async {
       if (value == null) return;
       await bind.mainSetUserDefaultOption(
           key: kOptionImageQuality, value: value);
@@ -1761,7 +1761,7 @@ class _DisplayState extends State<_Display> {
   }
 
   Widget codec(BuildContext context) {
-    onChanged(String? value) async {
+    onChanged(dynamic value) async {
       if (value == null) return;
       await bind.mainSetUserDefaultOption(
           key: kOptionCodecPreference, value: value);
@@ -1832,7 +1832,7 @@ class _DisplayState extends State<_Display> {
     }
 
     final key = 'privacy-mode-impl-key';
-    onChanged(String? value) async {
+    onChanged(dynamic value) async {
       if (value == null) return;
       await bind.mainSetOption(key: key, value: value);
       setState(() {});
@@ -2134,7 +2134,7 @@ class __PrinterState extends State<_Printer> {
   }
 
   Widget incoming(BuildContext context) {
-    onRadioChanged(String? value) async {
+    onRadioChanged(dynamic value) async {
       if (value == null) return;
       await bind.mainSetLocalOption(
           key: kKeyPrinterIncomingJobAction, value: value);
