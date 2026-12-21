@@ -1,12 +1,13 @@
-name: Custom 1.4.2 Build
-
+name: Direct Custom Build
 on:
   workflow_dispatch:
-
+    inputs:
+      upload-artifact:
+        description: Upload build artifact
+        type: boolean
+        default: true
 jobs:
-  build:
-    uses: ./.github/workflows/flutter-build.yml
-    secrets: inherit
-    with:
-      upload-artifact: true
-      upload-tag: custom-1.4.2
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ready
