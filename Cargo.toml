@@ -9,7 +9,7 @@ default-run = "sixunyunwei"
 rust-version = "1.75"
 
 [lib]
-name = "libsixunyunwei"
+name = "librustdesk"
 crate-type = ["cdylib", "staticlib", "rlib"]
 
 [[bin]]
