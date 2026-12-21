@@ -1,3 +1,1 @@
-[submodule "libs/hbb_common"]
-	path = libs/hbb_common
-	url = https://github.com/rustdesk/hbb_common
+[submodule "libs/hbb_common"]`n	path = libs/hbb_common`n	url = https://github.com/wangrongyao99/hbb_common`n
