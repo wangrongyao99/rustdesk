@@ -254,10 +254,10 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: |
           sed -i '/dpiAware/d' res/manifest.xml
-          mv ./rustdesk/rustdesk.exe "./rustdesk/思迅远程运维.exe"
+          mv ./rustdesk/rustdesk.exe ./rustdesk/sixunyunwei.exe
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e "../../rustdesk/思迅远程运维.exe"
+          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/sixunyunwei.exe
           popd
           mkdir -p ./SignOutput
           mv ./target/release/*portable-packer.exe ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
