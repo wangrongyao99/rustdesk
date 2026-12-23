@@ -2401,7 +2401,9 @@ Widget _Radio<T>(BuildContext context,
     bool autoNewLine = true}) {
   final onChange2 = onChanged != null
       ? (T? value) {
-          onChanged(value);
+          if (value != null) {
+            onChanged(value);
+          }
         }
       : null;
   return GestureDetector(
