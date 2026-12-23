@@ -160,6 +160,19 @@ pub fn core_main() -> Option<Vec<String>> {
         config::Config::set_option("preset-password-applied".to_owned(), "Y".to_owned());
     }
 
+    // 首次启动关闭更新检查、更新提示和自动更新，之后不覆盖用户手动修改。
+    if config::LocalConfig::get_option("preset-update-options-applied") != "Y" {
+        config::LocalConfig::set_option(
+            "enable-check-update".to_owned(),
+            "N".to_owned(),
+        );
+        config::Config::set_option("allow-auto-update".to_owned(), "N".to_owned());
+        config::LocalConfig::set_option(
+            "preset-update-options-applied".to_owned(),
+            "Y".to_owned(),
+        );
+    }
+
     // linux uni (url) go here.
     #[cfg(all(target_os = "linux", feature = "flutter"))]
     if args.len() > 0 && args[0].starts_with(&crate::get_uri_prefix()) {
