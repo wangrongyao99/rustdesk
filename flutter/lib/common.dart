@@ -1720,7 +1720,7 @@ Future<void> saveWindowPosition(WindowType type, {int? windowId}) async {
   bool isFullscreen = stateGlobal.fullscreen.isTrue;
   setPreFrame() {
     final pos = bind.getLocalFlutterOption(k: windowFramePrefix + type.name);
-    var lpos = LastWindowPosition.loadFromString(pos ?? '');
+    var lpos = LastWindowPosition.loadFromString(pos);
     position = Offset(
         lpos?.offsetWidth ?? position.dx, lpos?.offsetHeight ?? position.dy);
     sz = Size(lpos?.width ?? sz.width, lpos?.height ?? sz.height);
@@ -1947,7 +1947,7 @@ Future<bool> restoreWindowPosition(WindowType type,
   }
   pos ??= bind.getLocalFlutterOption(k: windowFramePrefix + type.name);
 
-  var lpos = LastWindowPosition.loadFromString(pos ?? '');
+  var lpos = LastWindowPosition.loadFromString(pos);
   if (lpos == null) {
     debugPrint("no window position saved, ignoring position restoration");
     return false;

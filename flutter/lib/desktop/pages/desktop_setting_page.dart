@@ -427,8 +427,7 @@ class _GeneralState extends State<_General> {
 
   Widget theme() {
     final current = MyTheme.getThemeModePreference().toShortString();
-    onChanged(dynamic value) async {
-      if (value == null) return;
+    onChanged(String value) async {
       await MyTheme.changeDarkMode(MyTheme.themeModeFromString(value));
       setState(() {});
     }
@@ -1067,7 +1066,7 @@ class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
                         : ((value) async {
                             callback() async {
                               await model.setVerificationMethod(
-                                  passwordKeys[passwordValues.indexOf(value!)]);
+                                  passwordKeys[passwordValues.indexOf(value)]);
                               await model.updatePasswordModel();
                             }
 
@@ -1657,8 +1656,7 @@ class _DisplayState extends State<_Display> {
 
   Widget viewStyle(BuildContext context) {
     final isOptFixed = isOptionFixed(kOptionViewStyle);
-    onChanged(dynamic value) async {
-      if (value == null) return;
+    onChanged(String value) async {
       await bind.mainSetUserDefaultOption(key: kOptionViewStyle, value: value);
       setState(() {});
     }
@@ -1680,8 +1678,7 @@ class _DisplayState extends State<_Display> {
 
   Widget scrollStyle(BuildContext context) {
     final isOptFixed = isOptionFixed(kOptionScrollStyle);
-    onChanged(dynamic value) async {
-      if (value == null) return;
+    onChanged(String value) async {
       await bind.mainSetUserDefaultOption(
           key: kOptionScrollStyle, value: value);
       setState(() {});
@@ -1703,8 +1700,7 @@ class _DisplayState extends State<_Display> {
   }
 
   Widget imageQuality(BuildContext context) {
-    onChanged(dynamic value) async {
-      if (value == null) return;
+    onChanged(String value) async {
       await bind.mainSetUserDefaultOption(
           key: kOptionImageQuality, value: value);
       setState(() {});
@@ -1761,8 +1757,7 @@ class _DisplayState extends State<_Display> {
   }
 
   Widget codec(BuildContext context) {
-    onChanged(dynamic value) async {
-      if (value == null) return;
+    onChanged(String value) async {
       await bind.mainSetUserDefaultOption(
           key: kOptionCodecPreference, value: value);
       setState(() {});
@@ -1832,8 +1827,7 @@ class _DisplayState extends State<_Display> {
     }
 
     final key = 'privacy-mode-impl-key';
-    onChanged(dynamic value) async {
-      if (value == null) return;
+    onChanged(String value) async {
       await bind.mainSetOption(key: key, value: value);
       setState(() {});
     }
@@ -2134,8 +2128,7 @@ class __PrinterState extends State<_Printer> {
   }
 
   Widget incoming(BuildContext context) {
-    onRadioChanged(dynamic value) async {
-      if (value == null) return;
+    onRadioChanged(String value) async {
       await bind.mainSetLocalOption(
           key: kKeyPrinterIncomingJobAction, value: value);
       setState(() {});
@@ -2397,7 +2390,7 @@ Widget _Radio<T>(BuildContext context,
     {required T value,
     required T groupValue,
     required String label,
-    required Function(T? value)? onChanged,
+    required Function(T value)? onChanged,
     bool autoNewLine = true}) {
   final onChange2 = onChanged != null
       ? (T? value) {

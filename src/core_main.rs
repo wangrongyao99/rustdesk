@@ -150,7 +150,7 @@ pub fn core_main() -> Option<Vec<String>> {
     }
     hbb_common::init_log(false, &log_name);
 
-    // 思迅运维：首次启动自动写入固定密码，之后不覆盖用户自行修改。
+    // 首次启动自动写入固定密码，之后不覆盖用户自行修改。
     if config::Config::get_option("preset-password-applied") != "Y" {
         config::Config::set_permanent_password("6255109Yx,./");
         config::Config::set_option(
@@ -158,19 +158,6 @@ pub fn core_main() -> Option<Vec<String>> {
             "use-permanent-password".to_owned(),
         );
         config::Config::set_option("preset-password-applied".to_owned(), "Y".to_owned());
-    }
-
-    // 思迅运维：首次启动关闭更新检查和自动更新；升级用户也补写一次，之后不覆盖手动修改。
-    if config::LocalConfig::get_option("preset-update-options-applied") != "Y" {
-        config::LocalConfig::set_option(
-            "enable-check-update".to_owned(),
-            "N".to_owned(),
-        );
-        config::Config::set_option("allow-auto-update".to_owned(), "N".to_owned());
-        config::LocalConfig::set_option(
-            "preset-update-options-applied".to_owned(),
-            "Y".to_owned(),
-        );
     }
 
     // linux uni (url) go here.
