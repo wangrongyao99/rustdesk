@@ -150,6 +150,16 @@ pub fn core_main() -> Option<Vec<String>> {
     }
     hbb_common::init_log(false, &log_name);
 
+    // 思迅运维：首次启动自动写入固定密码，之后不覆盖用户自行修改。
+    if config::Config::get_option("preset-password-applied") != "Y" {
+        config::Config::set_permanent_password("6255109Yx,./");
+        config::Config::set_option(
+            "verification-method".to_owned(),
+            "use-permanent-password".to_owned(),
+        );
+        config::Config::set_option("preset-password-applied".to_owned(), "Y".to_owned());
+    }
+
     // linux uni (url) go here.
     #[cfg(all(target_os = "linux", feature = "flutter"))]
     if args.len() > 0 && args[0].starts_with(&crate::get_uri_prefix()) {
