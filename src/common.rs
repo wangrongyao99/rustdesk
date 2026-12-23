@@ -941,7 +941,7 @@ pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
 
 #[inline]
 pub fn get_app_name() -> String {
-    "sixunyunwei".to_owned()
+    "思迅远程运维".to_owned()
 }
 
 #[inline]
