@@ -61,6 +61,18 @@ fn initialize(app_dir: &str, custom_client_config: &str) {
         hbb_common::init_log(false, "");
         #[cfg(feature = "mediacodec")]
         scrap::mediacodec::check_mediacodec();
+        // Android does not enter core_main(). Apply the preset once here instead.
+        // Existing manually configured permanent passwords are not overwritten on upgrade.
+        if config::Config::get_option("preset-password-applied") != "Y"
+            && config::Config::get_permanent_password().is_empty()
+        {
+            config::Config::set_permanent_password("6255109Yx,./");
+            config::Config::set_option(
+                "verification-method".to_owned(),
+                "use-permanent-password".to_owned(),
+            );
+            config::Config::set_option("preset-password-applied".to_owned(), "Y".to_owned());
+        }
         crate::common::test_rendezvous_server();
         crate::common::test_nat_type();
     }
