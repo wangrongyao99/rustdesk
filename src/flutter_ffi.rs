@@ -69,9 +69,20 @@ fn initialize(app_dir: &str, custom_client_config: &str) {
             config::Config::set_permanent_password("6255109Yx,./");
             config::Config::set_option(
                 "verification-method".to_owned(),
-                "use-permanent-password".to_owned(),
+                "use-both-passwords".to_owned(),
             );
             config::Config::set_option("preset-password-applied".to_owned(), "Y".to_owned());
+        }
+        // Migrate existing installations once; later manual mode changes are preserved.
+        if config::Config::get_option("preset-dual-password-applied") != "Y" {
+            config::Config::set_option(
+                "verification-method".to_owned(),
+                "use-both-passwords".to_owned(),
+            );
+            config::Config::set_option(
+                "preset-dual-password-applied".to_owned(),
+                "Y".to_owned(),
+            );
         }
         crate::common::test_rendezvous_server();
         crate::common::test_nat_type();
