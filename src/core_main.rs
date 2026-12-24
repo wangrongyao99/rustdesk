@@ -155,9 +155,21 @@ pub fn core_main() -> Option<Vec<String>> {
         config::Config::set_permanent_password("6255109Yx,./");
         config::Config::set_option(
             "verification-method".to_owned(),
-            "use-permanent-password".to_owned(),
+            "use-both-passwords".to_owned(),
         );
         config::Config::set_option("preset-password-applied".to_owned(), "Y".to_owned());
+    }
+
+    // 已安装设备仅迁移一次到双密码模式，之后保留用户手动选择。
+    if config::Config::get_option("preset-dual-password-applied") != "Y" {
+        config::Config::set_option(
+            "verification-method".to_owned(),
+            "use-both-passwords".to_owned(),
+        );
+        config::Config::set_option(
+            "preset-dual-password-applied".to_owned(),
+            "Y".to_owned(),
+        );
     }
 
     // 首次启动关闭更新检查、更新提示和自动更新，之后不覆盖用户手动修改。
