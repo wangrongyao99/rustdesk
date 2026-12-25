@@ -600,6 +600,7 @@ class App: Reactor.Component
                         <MultipleSessions @{this.multipleSessions} />
                     </div>
                     <ConnectStatus @{this.connect_status} />
+                    <div .phone-footer>{translate('powered_by_me')}</div>
                 </div>
                 <div #overlay style="position: absolute;size:*;background:black;opacity:0.5;display:none" />
             </div>;
