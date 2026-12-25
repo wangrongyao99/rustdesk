@@ -39,6 +39,7 @@ body {
 }
 
 #ab .right-pane {
+    position: relative;
     background: none;
 }
 
@@ -141,6 +142,7 @@ span.clear-input:hover {
 }
 
 .right-pane {
+    position: relative;
     size: *;
     background: color(gray-bg);
 }
@@ -155,6 +157,7 @@ span.clear-input:hover {
 
 @media platform == "OSX" {
     .right-pane {
+    position: relative;
         background: color(gray-bg-osx);
     }
 }
@@ -419,4 +422,12 @@ li:disabled, li:disabled:hover {
     div.eye-area > input {
         font-size: 1em;
     }
+}
+
+.phone-footer {
+    position: absolute;
+    right: 1.4em;
+    bottom: 0.5em;
+    color: color(lighter-text);
+    font-size: 0.9em;
 }
